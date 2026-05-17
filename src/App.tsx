@@ -187,9 +187,15 @@ function Hero() {
 
         <div className="hero-media glass-panel relative mx-auto w-full max-w-xl overflow-hidden p-3">
           <div className="slide-stack">
-            {heroSlides.map((image, index) => (
-              <img key={image} src={image} alt={`Laxmi Glass project slide ${index + 1}`} className={`hero-slide hero-slide-${index + 1}`} />
-            ))}
+            <video
+              className="hero-showcase-video"
+              src="/videos/laxmi-project-showcase.mp4"
+              poster="/images/old-site/slide1.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+            />
           </div>
           <div className="absolute bottom-5 left-5 right-5 rounded border border-white/15 bg-slate-950/70 p-5 backdrop-blur">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-100">Real project visuals</p>
@@ -281,6 +287,15 @@ function Videos() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <a className="rounded-full border border-white/15 px-5 py-3 text-center font-black text-white" href={whatsappChannel}>Follow Channel</a>
           </div>
+        </div>
+        <div className="mb-6 overflow-hidden rounded border border-white/10 bg-white/5 p-2 shadow-glass">
+          <video
+            className="showcase-player"
+            src="/videos/laxmi-project-showcase.mp4"
+            poster="/images/old-site/slide1.jpg"
+            controls
+            playsInline
+          />
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           {workHighlights.map(([title, copy, poster]) => (
