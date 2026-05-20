@@ -21,6 +21,19 @@
     <meta property="og:type" content="website" />
   </head>
   <body>
+    <form name="visitor-notification" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="visitor-notification" />
+      <input type="hidden" name="bot-field" />
+      <input type="hidden" name="ownerEmail" />
+      <input type="hidden" name="visitedAt" />
+      <input type="hidden" name="pageUrl" />
+      <input type="hidden" name="pageTitle" />
+      <input type="hidden" name="referrer" />
+      <input type="hidden" name="visitorId" />
+      <input type="hidden" name="userAgent" />
+      <input type="hidden" name="language" />
+      <input type="hidden" name="viewport" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

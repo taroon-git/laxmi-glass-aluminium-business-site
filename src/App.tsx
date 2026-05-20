@@ -1,10 +1,11 @@
-import type { FormEvent } from 'react';
+import { useEffect, type FormEvent } from 'react';
 
 const phone = '+91 7906232665';
 const secondaryPhone = '+91 8920912449';
 const cleanPhone = '917906232665';
 const secondaryCleanPhone = '918920912449';
 const email = 'laxmi2glass@gmail.com';
+const visitorNotificationEmail = 'sharmatarun7827@gmail.com';
 const address = 'GGXV+9VV, opposite the temple, behind the petrol pump, Milan Vihar, Dadri, Uttar Pradesh 203207';
 const mapCoordinates = '28.548438,77.544120';
 const whatsappMessage = encodeURIComponent(
@@ -86,7 +87,72 @@ const updates = [
   ['Fast reply', 'WhatsApp photo/video enquiry supported for measurements'],
 ];
 
+function getVisitorId() {
+  try {
+    const existingId = window.localStorage.getItem('laxmiVisitorId');
+
+    if (existingId) {
+      return existingId;
+    }
+
+    const visitorId = window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    window.localStorage.setItem('laxmiVisitorId', visitorId);
+
+    return visitorId;
+  } catch {
+    return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  }
+}
+
+function submitVisitorNotification() {
+  const isLocalHost = ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname);
+
+  if (isLocalHost) {
+    return;
+  }
+
+  try {
+    if (window.sessionStorage.getItem('laxmiVisitNotificationSent') === 'true') {
+      return;
+    }
+
+    window.sessionStorage.setItem('laxmiVisitNotificationSent', 'true');
+  } catch {
+    // Continue without session storage; the visit is still useful on locked-down browsers.
+  }
+
+  const visitorDetails = new URLSearchParams({
+    'form-name': 'visitor-notification',
+    ownerEmail: visitorNotificationEmail,
+    visitedAt: new Date().toISOString(),
+    pageUrl: window.location.href,
+    pageTitle: document.title,
+    referrer: document.referrer || 'Direct visit',
+    visitorId: getVisitorId(),
+    userAgent: window.navigator.userAgent,
+    language: window.navigator.language,
+    viewport: `${window.innerWidth}x${window.innerHeight}`,
+  });
+
+  window.fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: visitorDetails.toString(),
+    keepalive: true,
+  }).catch(() => {
+    try {
+      window.sessionStorage.removeItem('laxmiVisitNotificationSent');
+    } catch {
+      // Nothing else to do if storage is blocked.
+    }
+  });
+}
+
 function App() {
+  useEffect(() => {
+    submitVisitorNotification();
+  }, []);
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <Header />
