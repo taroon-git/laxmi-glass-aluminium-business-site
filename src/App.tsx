@@ -1,3 +1,5 @@
+import type { FormEvent } from 'react';
+
 const phone = '+91 7906232665';
 const secondaryPhone = '+91 8920912449';
 const cleanPhone = '917906232665';
@@ -349,7 +351,7 @@ function BrandAmbassador() {
     <section className="section bg-white text-slate-950">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
         <div className="brand-photo">
-          <img src="/images/brand/tarun-luxury-suit.png" alt="Tarun representing Laxmi Glass & Aluminium House" />
+          <img src="/images/brand/tarun-lobby.png" alt="Tarun representing Laxmi Glass & Aluminium House" />
         </div>
         <div className="self-center">
           <p className="eyebrow">Business Representative</p>
@@ -423,6 +425,29 @@ function Reviews() {
 }
 
 function Contact() {
+  function handleEnquirySubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const name = String(formData.get('name') || '').trim();
+    const customerPhone = String(formData.get('phone') || '').trim();
+    const service = String(formData.get('service') || '').trim();
+    const message = String(formData.get('message') || '').trim();
+
+    const enquiry = [
+      'Namaste Laxmi Glass & Aluminium House, I want to enquire about your work.',
+      '',
+      `Name: ${name}`,
+      `Phone: ${customerPhone}`,
+      `Service: ${service}`,
+      `Message: ${message}`,
+    ].join('\n');
+
+    window.open(`https://wa.me/${secondaryCleanPhone}?text=${encodeURIComponent(enquiry)}`, '_blank', 'noopener,noreferrer');
+    form.reset();
+  }
+
   return (
     <section id="contact" className="section bg-slate-100 text-slate-950">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
@@ -448,20 +473,20 @@ function Contact() {
         </div>
         <div className="overflow-hidden rounded border border-slate-200 bg-white shadow-sm">
           <img src="/images/old-site/contact.jpg" alt="Contact Laxmi Glass & Aluminium House" className="h-64 w-full object-cover" />
-          <form className="p-5 sm:p-7" aria-label="Enquiry form">
+          <form className="p-5 sm:p-7" aria-label="Enquiry form" onSubmit={handleEnquirySubmit}>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="form-field">
                 <span>Name</span>
-                <input type="text" placeholder="Your name" />
+                <input name="name" type="text" placeholder="Your name" required />
               </label>
               <label className="form-field">
                 <span>Phone</span>
-                <input type="tel" placeholder="Your phone number" />
+                <input name="phone" type="tel" placeholder="Your phone number" required />
               </label>
             </div>
             <label className="form-field mt-4">
               <span>Service required</span>
-              <select defaultValue="">
+              <select name="service" defaultValue="" required>
                 <option value="" disabled>Select a service</option>
                 {services.map(([service]) => (
                   <option key={service}>{service}</option>
@@ -470,10 +495,10 @@ function Contact() {
             </label>
             <label className="form-field mt-4">
               <span>Message</span>
-              <textarea rows={5} placeholder="Tell us what you need measured or fitted" />
+              <textarea name="message" rows={5} placeholder="Tell us what you need measured or fitted" required />
             </label>
-            <button type="button" className="mt-5 w-full rounded bg-cyan-300 px-5 py-3 font-black text-slate-950 transition hover:bg-cyan-200">
-              Send Enquiry
+            <button type="submit" className="mt-5 w-full rounded bg-cyan-300 px-5 py-3 font-black text-slate-950 transition hover:bg-cyan-200">
+              Send on WhatsApp
             </button>
           </form>
         </div>
